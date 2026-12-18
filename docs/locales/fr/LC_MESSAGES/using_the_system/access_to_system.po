@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Douglas Neuroinformatics Platform Documentation \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-20 15:24-0400\n"
+"POT-Creation-Date: 2026-12-18 16:14-0500\n"
 "PO-Revision-Date: 2026-10-20 15:00-0400\n"
 "Last-Translator: Douglas Neuroinformatics Platform\n"
 "Language: fr\n"
@@ -56,22 +56,26 @@ msgstr "Accès à distance au sein du Centre de recherche Douglas"
 
 #: ../../using_the_system/access_to_system.md:15
 msgid ""
-"All platform hardware is accessible within the Douglas Research Centre "
-"network via `ssh`. The main user server is available at `cicus03`, the "
-"storage server at `cicss05` and workstations are available in the range "
-"`cicws[01..48]` and `dnpws[01..12]`."
+"All workstations and storage servers are accessible within the Douglas "
+"Research Centre network via `ssh`. Connect directly to a workstation "
+"(`cicws[01..50]`, `dnpws[01..50]`, or `cichm01`) or to the storage server"
+" (`cicss05`) for bulk file transfers. Direct shell logins to `cicus03` "
+"are disabled for regular users (`cicus03` serves as the SSH jump host for"
+" off-campus connections only)."
 msgstr ""
-"Tout le matériel de la plateforme est accessible au sein du réseau du "
-"Centre de recherche Douglas via `ssh`. Le serveur d'utilisateurs "
-"principal est disponible à `cicus03`, le serveur de stockage à `cicss05` "
-"et les postes de travail sont disponibles dans les plages `cicws[01..48]`"
-" et `dnpws[01..12]`."
+"Tous les postes de travail et serveurs de stockage sont accessibles au "
+"sein du réseau du Centre de recherche Douglas via `ssh`. Connectez-vous "
+"directement à un poste de travail (`cicws[01..50]`, `dnpws[01..50]` ou "
+"`cichm01`) ou au serveur de stockage (`cicss05`) pour les transferts de "
+"fichiers volumineux. Les connexions shell directes à `cicus03` sont "
+"désactivées pour les utilisateurs réguliers (`cicus03` sert uniquement "
+"d'hôte de rebond SSH pour les connexions hors campus)."
 
-#: ../../using_the_system/access_to_system.md:20
+#: ../../using_the_system/access_to_system.md:21
 msgid "Playing nice"
 msgstr "Règles de courtoisie"
 
-#: ../../using_the_system/access_to_system.md:21
+#: ../../using_the_system/access_to_system.md:22
 msgid ""
 "Neuroinformatics workstations all allow for multiple simultaneous users, "
 "please make a best effort to choose a workstation not already being used "
@@ -81,7 +85,7 @@ msgstr ""
 "utilisateurs simultanés ; veuillez faire de votre mieux pour choisir un "
 "poste de travail qui n'est pas déjà utilisé par d'autres."
 
-#: ../../using_the_system/access_to_system.md:24
+#: ../../using_the_system/access_to_system.md:25
 msgid ""
 "The command [`who`](https://linuxize.com/post/who-command-in-linux/) can "
 "list currently logged-in users, while [`htop`](https://htop.dev/) will "
@@ -93,7 +97,7 @@ msgstr ""
 "[`htop`](https://htop.dev/) présente un affichage graphique de l'état "
 "actuel de l'utilisation du processeur et de la mémoire."
 
-#: ../../using_the_system/access_to_system.md:28
+#: ../../using_the_system/access_to_system.md:29
 msgid ""
 "In general, fewer users is better, as well as low CPU and memory "
 "utilization (represented by the length of the horizontal coloured bars in"
@@ -103,11 +107,11 @@ msgstr ""
 "faible utilisation du processeur et de la mémoire (représentée par la "
 "longueur des barres horizontales colorées dans `htop`)"
 
-#: ../../using_the_system/access_to_system.md:34
+#: ../../using_the_system/access_to_system.md:35
 msgid "Graphical Access"
 msgstr "Accès graphique"
 
-#: ../../using_the_system/access_to_system.md:36
+#: ../../using_the_system/access_to_system.md:37
 msgid ""
 "In addition to shell access on workstations via SSH, access to a full "
 "graphical desktop is available via [X2GO](https://wiki.x2go.org/doku.php)"
@@ -124,37 +128,47 @@ msgstr ""
 " graphiques minimales, offrant des fonctionnalités équivalentes à celles "
 "d'une utilisation directe à un poste de travail."
 
-#: ../../using_the_system/access_to_system.md:43
+#: ../../using_the_system/access_to_system.md:44
 msgid "Connecting via VS CODE"
 msgstr "Connexion via VS CODE"
 
-#: ../../using_the_system/access_to_system.md:45
+#: ../../using_the_system/access_to_system.md:46
 msgid ""
-"To use VS Code’s **Remote-SSH** feature to connect to internal hosts, it "
-"is **imperative that you avoid connecting directly to** `cicus03`."
+"To use VS Code’s **Remote-SSH** feature to connect to internal hosts, "
+"always connect to a workstation — **never directly to** `cicus03` or "
+"`cicss05` (direct logins to `cicus03` are disabled, and VS Code Server is"
+" blocked on `cicss05`)."
 msgstr ""
 "Pour utiliser la fonctionnalité **Remote-SSH** (SSH à distance) de VS "
-"Code afin de vous connecter à des hôtes internes, **il est impératif "
-"d'éviter de vous connecter directement à** `cicus03`."
+"Code afin de vous connecter à des hôtes internes, connectez-vous toujours"
+" à un poste de travail — **jamais directement à** `cicus03` ni à "
+"`cicss05` (les connexions directes à `cicus03` sont désactivées et VS "
+"Code Server est bloqué sur `cicss05`)."
 
-#: ../../using_the_system/access_to_system.md:47
+#: ../../using_the_system/access_to_system.md:50
 msgid "Notes on Connecting via the Gateway"
 msgstr "Notes sur la connexion via la passerelle"
 
-#: ../../using_the_system/access_to_system.md:48
+#: ../../using_the_system/access_to_system.md:51
 msgid ""
-"When connecting to the gateway directly, you are automatically redirected"
-" to `cicus03`.   To access a different host (e.g., `cicwsXX`), you "
-"**must** use the jump host flag (`-J`) and explicitly specify the desired"
-" destination in your SSH command."
+"Direct shell logins to the gateway (`cicus03`) are disabled for regular "
+"users. To reach a workstation (e.g., `cicwsXX`) from outside the Douglas,"
+" you **must** use the jump host flag (`-J`) and specify your target "
+"workstation in the SSH command. Starting January 18, 2027, off-campus "
+"connections also require two-factor authentication (TOTP); see "
+"{ref}`Remote Access <using_the_system/remote_access:two-factor "
+"authentication (totp)>`."
 msgstr ""
-"Lorsque vous vous connectez directement à la passerelle, vous êtes "
-"automatiquement redirigé vers `cicus03`.   Pour accéder à un autre hôte "
-"(p. ex. `cicwsXX`), vous **devez** utiliser l'option d'hôte de rebond "
-"(`-J`) et indiquer explicitement la destination souhaitée dans votre "
-"commande SSH."
+"Les connexions shell directes à la passerelle (`cicus03`) sont "
+"désactivées pour les utilisateurs réguliers. Pour joindre un poste de "
+"travail (p. ex. `cicwsXX`) depuis l'extérieur du Douglas, vous **devez** "
+"utiliser l'option d'hôte de rebond (`-J`) et indiquer votre poste de "
+"travail cible dans la commande SSH. À compter du 18 janvier 2027, les "
+"connexions hors campus nécessitent également l'authentification à deux "
+"facteurs (TOTP) ; consultez {ref}`Accès à distance "
+"<using_the_system/remote_access:two-factor authentication (totp)>`."
 
-#: ../../using_the_system/access_to_system.md:52
+#: ../../using_the_system/access_to_system.md:58
 msgid ""
 "Please follow these steps to properly configure VS Code’s Remote SSH "
 "extension:"
@@ -162,17 +176,17 @@ msgstr ""
 "Veuillez suivre ces étapes pour configurer correctement l'extension "
 "Remote SSH de VS Code :"
 
-#: ../../using_the_system/access_to_system.md:54
+#: ../../using_the_system/access_to_system.md:60
 msgid "Open **Visual Studio Code**"
 msgstr "Ouvrez **Visual Studio Code**"
 
-#: ../../using_the_system/access_to_system.md:55
+#: ../../using_the_system/access_to_system.md:61
 msgid "Press `F1` (or `Ctrl+Shift+P`) to open the **Command Palette**"
 msgstr ""
 "Appuyez sur `F1` (ou `Ctrl+Shift+P`) pour ouvrir la **Command Palette** "
 "(Palette de commandes)"
 
-#: ../../using_the_system/access_to_system.md:56
+#: ../../using_the_system/access_to_system.md:62
 msgid ""
 "Type and select: `Remote-SSH: Connect to Host...` ![Alt "
 "text](vscode_command_palette.png \"VSCODE command palette\")"
@@ -180,17 +194,17 @@ msgstr ""
 "Saisissez et sélectionnez : `Remote-SSH: Connect to Host...` ![Texte "
 "alternatif](vscode_command_palette.png \"Palette de commandes VSCODE\")"
 
-#: ../../using_the_system/access_to_system.md:56
-#: ../../using_the_system/access_to_system.md:58
-#: ../../using_the_system/access_to_system.md:71
-#: ../../using_the_system/access_to_system.md:73
-#: ../../using_the_system/access_to_system.md:75
+#: ../../using_the_system/access_to_system.md:62
+#: ../../using_the_system/access_to_system.md:64
 #: ../../using_the_system/access_to_system.md:77
 #: ../../using_the_system/access_to_system.md:79
+#: ../../using_the_system/access_to_system.md:81
+#: ../../using_the_system/access_to_system.md:83
+#: ../../using_the_system/access_to_system.md:85
 msgid "Alt text"
 msgstr "Texte alternatif"
 
-#: ../../using_the_system/access_to_system.md:58
+#: ../../using_the_system/access_to_system.md:64
 msgid ""
 "Click on: `Add New SSH Host...` ![Alt text](vscode_add_new_host.png "
 "\"VSCODE configure host\")"
@@ -198,15 +212,15 @@ msgstr ""
 "Cliquez sur : `Add New SSH Host...` ![Texte "
 "alternatif](vscode_add_new_host.png \"Configurer un hôte VSCODE\")"
 
-#: ../../using_the_system/access_to_system.md:60
+#: ../../using_the_system/access_to_system.md:66
 msgid "When prompted, enter the following command:"
 msgstr "À l'invite, entrez la commande suivante :"
 
-#: ../../using_the_system/access_to_system.md:64
-msgid "OR"
-msgstr "OU"
+#: ../../using_the_system/access_to_system.md:70
+msgid "OR (from outside the Douglas):"
+msgstr "OU (depuis l'extérieur du Douglas) :"
 
-#: ../../using_the_system/access_to_system.md:69
+#: ../../using_the_system/access_to_system.md:75
 msgid ""
 "Replace `yourUserName`, `GatewayHost`, and `portNumber` with your desired"
 " values."
@@ -214,7 +228,7 @@ msgstr ""
 "Remplacez `yourUserName`, `GatewayHost` et `portNumber` par les valeurs "
 "souhaitées."
 
-#: ../../using_the_system/access_to_system.md:71
+#: ../../using_the_system/access_to_system.md:77
 msgid ""
 "Select a file to store this configuration to. ![Alt "
 "text](vscode_config_file.png \"VSCODE file config\")"
@@ -223,7 +237,7 @@ msgstr ""
 "![Texte alternatif](vscode_config_file.png \"Fichier de configuration "
 "VSCODE\")"
 
-#: ../../using_the_system/access_to_system.md:73
+#: ../../using_the_system/access_to_system.md:79
 msgid ""
 "Click on the **Open a Remote Window** icon located at the bottom left of "
 "the editor. ![Alt text](vscode_open_remote.png \"VSCODE open remote "
@@ -233,7 +247,7 @@ msgstr ""
 "distante) située en bas à gauche de l'éditeur. ![Texte "
 "alternatif](vscode_open_remote.png \"Connexion distante VSCODE\")"
 
-#: ../../using_the_system/access_to_system.md:75
+#: ../../using_the_system/access_to_system.md:81
 msgid ""
 "Select **Connect to Host...** ![Alt text](vscode_connect_host.png "
 "\"VSCODE connect to host\")"
@@ -241,7 +255,7 @@ msgstr ""
 "Sélectionnez **Connect to Host...** (Se connecter à un hôte...) ![Texte "
 "alternatif](vscode_connect_host.png \"Connexion à un hôte VSCODE\")"
 
-#: ../../using_the_system/access_to_system.md:77
+#: ../../using_the_system/access_to_system.md:83
 msgid ""
 "When prompted, select **Linux** as the platform, and answer fingerprint "
 "and password prompts. ![Alt text](vscode_fingerprint.png \"VSCODE "
@@ -251,7 +265,7 @@ msgstr ""
 "invites d'empreinte et de mot de passe. ![Texte "
 "alternatif](vscode_fingerprint.png \"Empreinte VSCODE\")"
 
-#: ../../using_the_system/access_to_system.md:79
+#: ../../using_the_system/access_to_system.md:85
 msgid ""
 "You can verify that you are connected to a host in the bottom left-hand "
 "corner. ![Alt text](vscode_connected.png \"VSCODE connected\")"
