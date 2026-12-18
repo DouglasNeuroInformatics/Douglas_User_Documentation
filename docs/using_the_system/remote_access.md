@@ -17,13 +17,47 @@ you received when your account was created**
 
 ## How remote access works
 
-From outside the Douglas, the platform is reached through a single public **gateway**
-that listens for `ssh` on a non-standard port (`portNumber`). Logging in to the
-gateway places you on the user server `cicus03`. From there, you should then log in to an available **workstation**
-(ideally the one you usually sit at), named cicwsXX/dnpwsXX.  Its hostname can be found in the terminal or on a
-sticker located on the physical machine.
+From outside the Douglas, you reach the platform through a single public **gateway**
+that listens for `ssh` on a non-standard port (`portNumber`) and forwards to `cicus03`.
+
+**`cicus03` is a jump host (bastion) only.** Direct shell logins, direct remote commands
+(`rsync`), and direct file transfers (`scp`, `sftp`) to `cicus03` are disabled for regular
+users. Instead, jump through the gateway using SSH `ProxyJump` (`-J`) directly to an
+available **workstation** (`cicws01`–`cicws50`, `dnpws01`–`dnpws50`, or `cichm01`) or to
+the storage server (`cicss05` for bulk file transfers). A workstation's hostname can be
+found in the terminal or on a sticker located on the physical machine.
 
 ![Login Workflow](login-workflow.png "Login Workflow")
+
+## Two-factor authentication (TOTP)
+
+Starting **Monday, January 18, 2027**, off-campus SSH connections through the gateway
+require a 6-digit authenticator code from a TOTP authenticator app (such as Google
+Authenticator, Aegis, 2FAS, 1Password, or Apple Passwords) in addition to your SSH key
+or password.
+
+- **On campus (Douglas / lab networks):** You do not need an authenticator code. Connect
+  directly to workstations or `cicss05` without the gateway.
+- **Transition period (early January through January 17, 2027):** Enrollment is open while
+  unenrolled off-campus logins continue to work.
+- **Enforcement (starting Monday, January 18, 2027):** Unenrolled accounts are blocked
+  from off-campus SSH until enrolled.
+- **30-second code window:** Each authenticator code can only be used once per 30-second
+  window. If you open a second off-campus connection immediately, wait for the next code
+  (or use SSH `ControlMaster` on macOS/Linux as shown below; built-in Windows OpenSSH does
+  not support `ControlMaster`).
+- **Automated off-campus jobs:** Non-interactive off-campus `BatchMode` scripts and
+  automated off-campus cron jobs are not supported once two-factor authentication is
+  enforced.
+
+```{admonition} How to enroll before January 18
+:class: important
+
+Email [support@douglasneuroinformatics.ca](mailto:support@douglasneuroinformatics.ca) to
+book a quick in-person (or brief video) setup session. We will generate your QR code and
+emergency backup codes during the session. For security, we do not send QR codes or backup
+codes by email or chat.
+```
 
 ## Prerequisites:  SSH Client
 
@@ -40,57 +74,77 @@ In order to access machines remotely, you need a `ssh`/`rsync` client installed 
   - Depending on the version you installed, MobaXterm may prompt you to install a missing
     plugin the first time; allow it.
 
-## Connecting to the gateway via a terminal (SSH)
+## Connecting through the gateway via a terminal (SSH)
 
-Log in to the gateway using the alternate port to get onto cicus03, and then SSH into your workstation with the following command:
-
-```{code-block} bash
-$ ssh -p portNumber <username>@GatewayHost
-<username>@cicus03 $ ssh cicwsXX
-<username>@cicwsXX $
-```
-
-*Replace `<username>`, `cicwsXX`, `GatewayHost`, and `portNumber` with your own values.*
-
-### Streamlining with ProxyJump
-
-If your SSH client is recent enough, you can reach your workstation in a single command
-using `-J` (ProxyJump), which uses the gateway purely as a jump host:
+Connect directly to a workstation in one command using `-J` (`ProxyJump`), which uses the
+gateway (`cicus03`) as a jump host:
 
 ```{code-block} bash
 $ ssh -J <username>@GatewayHost:portNumber <username>@cicwsXX
+<username>@cicwsXX $
 ```
+
+*Replace `<username>`, `cicwsXX`, `GatewayHost`, and `portNumber` with your own values.
+Permitted jump targets are workstations (`cicws01`–`cicws50`, `dnpws01`–`dnpws50`,
+`cichm01`) and `cicss05` (for file transfers).*
+
+Direct shell logins (`ssh -p portNumber <username>@GatewayHost`) are disabled and print a
+jump-host notice before disconnecting.
 
 ````{admonition} Pro tip - save it in your SSH config
 :class: tip
 
-To avoid retyping the jump host every time, on your personal machine, add the following to `~/.ssh/config`:
+To avoid retyping the jump host every time—and on macOS/Linux to reuse one
+two-factor-authenticated gateway connection across terminals, `rsync`, `scp`, and VS Code
+Remote for up to 2 hours—add the following to `~/.ssh/config` on your personal machine:
 
 ```{code-block} text
-Host cic
-    HostName cicwsXX
+Host dnp-gateway
+    HostName GatewayHost
+    Port portNumber
     User <username>
-    ProxyJump <username>@GatewayHost:portNumber
+    ControlMaster auto
+    ControlPath ~/.ssh/cm-%r@%h:%p
+    ControlPersist 2h
+
+Host cicws* dnpws* cichm01 cicss05
+    User <username>
+    ProxyJump dnp-gateway
+    ServerAliveInterval 60
 ```
 
-Then simply run `ssh cic`.
+Then run `ssh cicwsXX` or `sftp cicss05` directly. (`ServerAliveInterval 60` keeps quiet
+sessions from hitting the 2-hour idle channel timeout. Built-in Windows OpenSSH does not
+support `ControlMaster`, so omit the three `Control*` lines there.)
 ````
 
 ## Transferring data remotely
 
 Data transfers are easiest with [`rsync`](https://linux.die.net/man/1/rsync), which
-supports resuming interrupted transfers. The following are example commands to be **run on your personal computer**
-to send data to and from the DNP:
+supports resuming interrupted transfers. Because direct transfers to the gateway
+(`cicus03`) are disabled, jump through the gateway to `cicss05` (recommended for `/data`
+transfers) or to a workstation (`cicwsXX`). Run these commands **on your personal computer**:
 
 ```{code-block} bash
 # Copy FROM your personal machine TO the DNP
-$ rsync -avz -e 'ssh -p portNumber' /path/to/local/files/* <username>@GatewayHost:/path/to/save/files
+$ rsync -avz -e 'ssh -J <username>@GatewayHost:portNumber' /path/to/local/files/* <username>@cicss05:/path/to/save/files
 
 # Copy FROM the DNP TO your personal machine
-$ rsync -avz -e 'ssh -p portNumber' <username>@GatewayHost:/path/to/remote/files /path/to/save/locally
+$ rsync -avz -e 'ssh -J <username>@GatewayHost:portNumber' <username>@cicss05:/path/to/remote/files /path/to/save/locally
+
+# Interactive SFTP through the gateway to cicss05
+$ sftp -J <username>@GatewayHost:portNumber <username>@cicss05
 ```
 
 Note: Regular globbing (`*`) and other shell tricks work as expected over `rsync`.
+
+```{admonition} Direct sftp or scp to the gateway prints only "Connection closed"
+:class: warning
+
+OpenSSH hides error banners on subsystem sessions, so running `sftp` or modern `scp`
+directly against `GatewayHost` (`cicus03`) fails with only `Connection closed`. Always
+jump through the gateway (`-J`) to `cicss05` or a workstation instead.
+```
 
 ````{admonition} External data transfers to the DNP must be initiated from the DNP
 :class: warning
@@ -110,11 +164,12 @@ $ rsync -avz <username>@trillium.scinet.utoronto.ca:/path/to/files/on/drac /path
 ```{admonition} Graphical transfer tools (Windows)
 :class: info
 
-Windows users who prefer a graphical interface can use
-[WinSCP](https://winscp.net/eng/download.php) or
-[FileZilla](https://filezilla-project.org/) (remember to set the custom port `portNumber`).
-If you use MobaXterm to reach files on your local Windows machine, see the
-[MobaXterm documentation on paths](https://mobaxterm.mobatek.net/documentation.html#2_2_3).
+Direct SFTP connections to `GatewayHost:portNumber` fail because `cicus03` is a jump host
+only. Windows users who prefer a graphical interface can use
+[WinSCP](https://winscp.net/eng/download.php) configured to connect to `cicss05` (or a
+workstation) with `GatewayHost` and `portNumber` set under **Advanced → Connection →
+Tunnel**. Alternatively, run `sftp -J` or `rsync` inside MobaXterm's local terminal (see
+the [MobaXterm documentation on paths](https://mobaxterm.mobatek.net/documentation.html#2_2_3)).
 ```
 
 ## Running software remotely
@@ -124,13 +179,16 @@ Once you are on your workstation, the terminal and the
 behave exactly as they would if you were sitting at the machine. Run individual
 commands directly, or submit jobs with `qbatch`.
 
-```{admonition} Keep long jobs alive with tmux or screen
+```{admonition} Keep long jobs alive with tmux or screen (2-hour idle timeout)
 :class: important
 
-A dropped network connection will kill any foreground command. Run long jobs inside a
-terminal multiplexer with the ['tmux'](https://linuxize.com/post/getting-started-with-tmux/)
-or ['screen'](https://linuxize.com/post/how-to-use-linux-screen/) commands (both are installed) -
-so they keep running after you disconnect, and you can reconnect to them later.
+Jump connections through the gateway (`cicus03`) with no traffic for **2 hours** close
+automatically, including a terminal waiting on a quiet foreground command. A dropped
+network connection will also kill any foreground command. Set `ServerAliveInterval 60` in
+your SSH config and run long jobs inside a terminal multiplexer with
+[`tmux`](https://linuxize.com/post/getting-started-with-tmux/) or
+[`screen`](https://linuxize.com/post/how-to-use-linux-screen/) (both are installed) so
+they keep running after you disconnect and you can reconnect to them later.
 ```
 
 For MATLAB without the GUI, start it with:  `matlab -nodesktop`
@@ -181,9 +239,7 @@ If your connection drops or you close the X2Go window, your session and programs
 running on the workstation — just reconnect to resume where you left off.
 ```
 
-For 3D software in a fresh install, launch it with `vglrun <command>`. Personal tunnel
-users (see below) should instead set the **Server** to `localhost` port `19999` and
-**skip** "Use Proxy server".
+For 3D software in a fresh install, launch it with `vglrun <command>`.
 
 ### Opening a terminal inside the X2Go desktop
 
@@ -219,14 +275,14 @@ is not available on Windows**. Email [support@douglasneuroinformatics.ca](mailto
 
 As a quick test that everything is working end to end:
 
-- Log in to your workstation:
-   `ssh -p portNumber <username>@GatewayHost` then `ssh cicwsXX`
+- Log in to your workstation through the gateway:
+  `ssh -J <username>@GatewayHost:portNumber <username>@cicwsXX`
 - Create and edit a text file:
-   `nano /scratch/$USER/test.txt`
-- Copy the file to your home machine (rsync, WinSCP, or FileZilla) and edit it
-    with a local editor.
+  `nano /scratch/$USER/test.txt`
+- Copy the file to your personal computer (using `rsync -e 'ssh -J ...'`, `sftp -J`, or
+  WinSCP tunneled through the gateway) and edit it with a local editor.
 - Copy the file back to the DNP and confirm your changes with
-   `cat /scratch/$USER/test.txt`.
+  `cat /scratch/$USER/test.txt`.
 
 ## Using the Alliance / Compute Canada
 
@@ -235,48 +291,3 @@ using the Alliance modules; access and data copying use the same `ssh`/`rsync` t
 
 CIC-like tools are hosted on Trillium via the `mchakrav` group. For access and assistance in getting software set up there, contact
 [support@douglasneuroinformatics.ca](mailto:support@douglasneuroinformatics.ca)
-
-
-## Advanced: your own personal DNP tunnel
-
-```{admonition} For experienced Linux users
-:class: warning
-
-External users share a single tunnel into the CIC. The CIC has plenty of *outgoing*
-bandwidth, so if you run **Linux at home** you can set up a dedicated outgoing tunnel just
-for yourself. This is a fairly technical solution — attempt it only if you are comfortable
-with Linux networking.
-```
-
-**1. Prepare your home machine** to accept SSH and make it reachable from the internet:
-
-```{code-block} bash
-# On your home machine
-$ sudo apt install openssh-server -y
-# find your machine's local IP
-$ ip addr
-```
-
-Configure your router to forward port `22` to that local IP, and find your external
-(internet) IP address (e.g. ask a search engine "what is my ip address").
-
-**2. From your CIC workstation, open a reverse tunnel** back to your home machine. Run it
-inside `tmux`/`screen` so it survives disconnects:
-
-```{code-block} bash
-# On your CIC workstation
-$ tmux
-$ ssh -R 19999:localhost:22 <yourHomeUser>@<yourHomeInternetIP>
-```
-
-**3. Use the tunnel from your home machine** via local port `19999`:
-
-```{code-block} bash
-# On your home machine
-$ ssh -p 19999 <cicusername>@localhost
-$ rsync -avz -e 'ssh -p 19999' <cicusername>@localhost:/path/to/files /path/to/save/locally
-$ rsync -avz -e 'ssh -p 19999' /path/to/local/files <cicusername>@localhost:/path/to/save/files
-```
-
-Personal tunnel users can also point the X2Go client at `localhost` port `19999` (with the
-proxy server disabled) for a remote desktop.

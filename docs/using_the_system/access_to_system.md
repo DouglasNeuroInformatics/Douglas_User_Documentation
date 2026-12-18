@@ -12,10 +12,11 @@ contact the CIC Administrative Assistant (Louis Théroux) <louis.theroux.comtl@s
 
 ## Remote Access within the Douglas
 
-All platform hardware is accessible within the Douglas Research Centre network
-via `ssh`. The main user server is available at `cicus03`, the storage server
-at `cicss05` and workstations are available in the range `cicws[01..48]` and
-`dnpws[01..12]`.
+All workstations and storage servers are accessible within the Douglas Research Centre
+network via `ssh`. Connect directly to a workstation (`cicws[01..50]`, `dnpws[01..50]`,
+or `cichm01`) or to the storage server (`cicss05`) for bulk file transfers. Direct shell
+logins to `cicus03` are disabled for regular users (`cicus03` serves as the SSH jump host
+for off-campus connections only).
 
 ```{admonition} Playing nice
 Neuroinformatics workstations all allow for multiple simultaneous users, please
@@ -42,11 +43,16 @@ with features equivalent to sitting at a workstation.
 
 ### Connecting via VS CODE
 
-To use VS Code’s **Remote-SSH** feature to connect to internal hosts, it is **imperative that you avoid connecting directly to** `cicus03`.
+To use VS Code’s **Remote-SSH** feature to connect to internal hosts, always connect to a
+workstation — **never directly to** `cicus03` or `cicss05` (direct logins to `cicus03` are
+disabled, and VS Code Server is blocked on `cicss05`).
 
 ```{admonition} Notes on Connecting via the Gateway
-When connecting to the gateway directly, you are automatically redirected to `cicus03`.  
-To access a different host (e.g., `cicwsXX`), you **must** use the jump host flag (`-J`) and explicitly specify the desired destination in your SSH command.
+Direct shell logins to the gateway (`cicus03`) are disabled for regular users.
+To reach a workstation (e.g., `cicwsXX`) from outside the Douglas, you **must** use the
+jump host flag (`-J`) and specify your target workstation in the SSH command. Starting
+January 18, 2027, off-campus connections also require two-factor authentication (TOTP);
+see {ref}`Remote Access <using_the_system/remote_access:two-factor authentication (totp)>`.
 ```
 
 Please follow these steps to properly configure VS Code’s Remote SSH extension:
@@ -61,9 +67,9 @@ Please follow these steps to properly configure VS Code’s Remote SSH extension
    ```
    ssh yourUserName@cicWorkstation
    ```
-   OR
+   OR (from outside the Douglas):
    ```
-   ssh -A -J yourUserName@GatewayHost:portNumber yourUserName@cicWorkstation
+   ssh -J yourUserName@GatewayHost:portNumber yourUserName@cicWorkstation
    ```
 ```{Important}
 Replace `yourUserName`, `GatewayHost`, and `portNumber` with your desired values.

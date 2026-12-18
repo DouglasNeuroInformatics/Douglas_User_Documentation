@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Douglas Neuroinformatics Platform Documentation \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-20 15:24-0400\n"
+"POT-Creation-Date: 2026-12-18 16:14-0500\n"
 "PO-Revision-Date: 2026-10-20 15:00-0400\n"
 "Last-Translator: Douglas Neuroinformatics Platform\n"
 "Language: fr\n"
@@ -65,35 +65,137 @@ msgstr "Fonctionnement de l'accès à distance"
 
 #: ../../using_the_system/remote_access.md:20
 msgid ""
-"From outside the Douglas, the platform is reached through a single public"
-" **gateway** that listens for `ssh` on a non-standard port "
-"(`portNumber`). Logging in to the gateway places you on the user server "
-"`cicus03`. From there, you should then log in to an available "
-"**workstation** (ideally the one you usually sit at), named "
-"cicwsXX/dnpwsXX.  Its hostname can be found in the terminal or on a "
-"sticker located on the physical machine."
+"From outside the Douglas, you reach the platform through a single public "
+"**gateway** that listens for `ssh` on a non-standard port (`portNumber`) "
+"and forwards to `cicus03`."
 msgstr ""
-"Depuis l'extérieur du Douglas, on accède à la plateforme par une seule "
-"**passerelle** publique qui écoute `ssh` sur un port non standard "
-"(`portNumber`). La connexion à la passerelle vous place sur le serveur "
-"utilisateur `cicus03`. De là, connectez-vous à un **poste de travail** "
-"disponible (idéalement celui que vous utilisez habituellement), nommé "
-"cicwsXX/dnpwsXX. Son nom d'hôte se trouve dans le terminal ou sur un "
-"autocollant apposé sur l'ordinateur."
+"Depuis l'extérieur du Douglas, vous accédez à la plateforme par une seule"
+" **passerelle** publique qui écoute `ssh` sur un port non standard "
+"(`portNumber`) et redirige vers `cicus03`."
 
-#: ../../using_the_system/remote_access.md:26
+#: ../../using_the_system/remote_access.md:23
+msgid ""
+"**`cicus03` is a jump host (bastion) only.** Direct shell logins, direct "
+"remote commands (`rsync`), and direct file transfers (`scp`, `sftp`) to "
+"`cicus03` are disabled for regular users. Instead, jump through the "
+"gateway using SSH `ProxyJump` (`-J`) directly to an available "
+"**workstation** (`cicws01`–`cicws50`, `dnpws01`–`dnpws50`, or `cichm01`) "
+"or to the storage server (`cicss05` for bulk file transfers). A "
+"workstation's hostname can be found in the terminal or on a sticker "
+"located on the physical machine."
+msgstr ""
+"**`cicus03` est uniquement un hôte de rebond (bastion).** Les connexions "
+"shell directes, les commandes distantes directes (`rsync`) et les "
+"transferts directs de fichiers (`scp`, `sftp`) vers `cicus03` sont "
+"désactivés pour les utilisateurs réguliers. Passez plutôt par la "
+"passerelle avec SSH `ProxyJump` (`-J`) directement vers un **poste de "
+"travail** disponible (`cicws01`–`cicws50`, `dnpws01`–`dnpws50` ou "
+"`cichm01`) ou vers le serveur de stockage (`cicss05` pour les transferts "
+"volumineux). Le nom d'hôte d'un poste de travail se trouve dans le "
+"terminal ou sur un autocollant apposé sur l'ordinateur."
+
+#: ../../using_the_system/remote_access.md:30
 msgid "![Login Workflow](login-workflow.png \"Login Workflow\")"
 msgstr "![Processus de connexion](login-workflow.png \"Processus de connexion\")"
 
-#: ../../using_the_system/remote_access.md:26
+#: ../../using_the_system/remote_access.md:30
 msgid "Login Workflow"
 msgstr "Processus de connexion"
 
-#: ../../using_the_system/remote_access.md:28
+#: ../../using_the_system/remote_access.md:32
+msgid "Two-factor authentication (TOTP)"
+msgstr "Authentification à deux facteurs (TOTP)"
+
+#: ../../using_the_system/remote_access.md:34
+msgid ""
+"Starting **Monday, January 18, 2027**, off-campus SSH connections through"
+" the gateway require a 6-digit authenticator code from a TOTP "
+"authenticator app (such as Google Authenticator, Aegis, 2FAS, 1Password, "
+"or Apple Passwords) in addition to your SSH key or password."
+msgstr ""
+"À compter du **lundi 18 janvier 2027**, les connexions SSH hors campus "
+"par la passerelle nécessitent un code d'authentification à 6 chiffres "
+"généré par une application TOTP (comme Google Authenticator, Aegis, 2FAS,"
+" 1Password ou Mots de passe d'Apple) en plus de votre clé SSH ou de votre"
+" mot de passe."
+
+#: ../../using_the_system/remote_access.md:39
+msgid ""
+"**On campus (Douglas / lab networks):** You do not need an authenticator "
+"code. Connect directly to workstations or `cicss05` without the gateway."
+msgstr ""
+"**Sur le campus (réseaux du Douglas / des laboratoires) :** Vous n'avez "
+"pas besoin de code d'authentification. Connectez-vous directement aux "
+"postes de travail ou à `cicss05` sans passer par la passerelle."
+
+#: ../../using_the_system/remote_access.md:41
+msgid ""
+"**Transition period (early January through January 17, 2027):** "
+"Enrollment is open while unenrolled off-campus logins continue to work."
+msgstr ""
+"**Période de transition (début janvier jusqu'au 17 janvier 2027) :** "
+"L'inscription est ouverte tandis que les connexions hors campus sans "
+"inscription continuent de fonctionner."
+
+#: ../../using_the_system/remote_access.md:43
+msgid ""
+"**Enforcement (starting Monday, January 18, 2027):** Unenrolled accounts "
+"are blocked from off-campus SSH until enrolled."
+msgstr ""
+"**Application obligatoire (à compter du lundi 18 janvier 2027) :** Les "
+"comptes non inscrits sont bloqués pour l'accès SSH hors campus jusqu'à "
+"leur inscription."
+
+#: ../../using_the_system/remote_access.md:45
+msgid ""
+"**30-second code window:** Each authenticator code can only be used once "
+"per 30-second window. If you open a second off-campus connection "
+"immediately, wait for the next code (or use SSH `ControlMaster` on "
+"macOS/Linux as shown below; built-in Windows OpenSSH does not support "
+"`ControlMaster`)."
+msgstr ""
+"**Fenêtre de 30 secondes :** Chaque code d'authentification ne peut être "
+"utilisé qu'une seule fois par fenêtre de 30 secondes. Si vous ouvrez "
+"immédiatement une seconde connexion hors campus, attendez le code suivant"
+" (ou utilisez SSH `ControlMaster` sous macOS/Linux comme indiqué ci-"
+"dessous ; le client OpenSSH intégré à Windows ne prend pas en charge "
+"`ControlMaster`)."
+
+#: ../../using_the_system/remote_access.md:49
+msgid ""
+"**Automated off-campus jobs:** Non-interactive off-campus `BatchMode` "
+"scripts and automated off-campus cron jobs are not supported once two-"
+"factor authentication is enforced."
+msgstr ""
+"**Tâches automatisées hors campus :** Les scripts `BatchMode` non "
+"interactifs hors campus et les tâches cron automatisées hors campus ne "
+"sont pas pris en charge une fois l'authentification à deux facteurs "
+"obligatoire."
+
+#: ../../using_the_system/remote_access.md:53
+msgid "How to enroll before January 18"
+msgstr "Comment vous inscrire avant le 18 janvier"
+
+#: ../../using_the_system/remote_access.md:56
+msgid ""
+"Email "
+"[support@douglasneuroinformatics.ca](mailto:support@douglasneuroinformatics.ca)"
+" to book a quick in-person (or brief video) setup session. We will "
+"generate your QR code and emergency backup codes during the session. For "
+"security, we do not send QR codes or backup codes by email or chat."
+msgstr ""
+"Écrivez à "
+"[support@douglasneuroinformatics.ca](mailto:support@douglasneuroinformatics.ca)"
+" pour planifier une courte séance de configuration en personne (ou un "
+"bref appel vidéo). Nous générerons votre code QR et vos codes de secours "
+"d'urgence pendant la séance. Par mesure de sécurité, nous n'envoyons "
+"jamais de codes QR ni de codes de secours par courriel ou par clavardage."
+
+#: ../../using_the_system/remote_access.md:62
 msgid "Prerequisites:  SSH Client"
 msgstr "Prérequis : client SSH"
 
-#: ../../using_the_system/remote_access.md:30
+#: ../../using_the_system/remote_access.md:64
 msgid ""
 "In order to access machines remotely, you need a `ssh`/`rsync` client "
 "installed on your local machine."
@@ -101,7 +203,7 @@ msgstr ""
 "Pour accéder aux ordinateurs à distance, vous avez besoin d'un client "
 "`ssh`/`rsync` installé sur votre ordinateur local."
 
-#: ../../using_the_system/remote_access.md:32
+#: ../../using_the_system/remote_access.md:66
 msgid ""
 "**Linux**: `ssh` and `rsync` are available out of the box, and graphical "
 "(X11) support is included."
@@ -109,7 +211,7 @@ msgstr ""
 "**Linux** : `ssh` et `rsync` sont disponibles d'emblée, et la prise en "
 "charge graphique (X11) est incluse."
 
-#: ../../using_the_system/remote_access.md:34
+#: ../../using_the_system/remote_access.md:68
 msgid ""
 "**MacOS**: `ssh` and `rsync` are available in the Terminal. For remote "
 "graphics, install [XQuartz](https://www.xquartz.org/)."
@@ -118,7 +220,7 @@ msgstr ""
 "l'affichage graphique à distance, installez "
 "[XQuartz](https://www.xquartz.org/)."
 
-#: ../../using_the_system/remote_access.md:35
+#: ../../using_the_system/remote_access.md:69
 msgid ""
 "**Windows**: install [MobaXterm (Home "
 "Edition)](https://mobaxterm.mobatek.net/download-home-edition.html), "
@@ -130,7 +232,7 @@ msgstr ""
 "fournit un terminal de type Linux avec `ssh` et `rsync` et une prise en "
 "charge graphique intégrée."
 
-#: ../../using_the_system/remote_access.md:39
+#: ../../using_the_system/remote_access.md:73
 msgid ""
 "Use **\"Start local terminal\"** in MobaXterm — **do not use the "
 "graphical \"SSH\" session option**."
@@ -138,7 +240,7 @@ msgstr ""
 "Utilisez **« Start local terminal »** (Démarrer un terminal local) dans "
 "MobaXterm — **n'utilisez pas l'option de session graphique « SSH »**."
 
-#: ../../using_the_system/remote_access.md:40
+#: ../../using_the_system/remote_access.md:74
 msgid ""
 "Depending on the version you installed, MobaXterm may prompt you to "
 "install a missing plugin the first time; allow it."
@@ -146,75 +248,91 @@ msgstr ""
 "Selon la version installée, MobaXterm peut vous demander d'installer un "
 "module d'extension manquant la première fois; acceptez."
 
-#: ../../using_the_system/remote_access.md:43
-msgid "Connecting to the gateway via a terminal (SSH)"
-msgstr "Se connecter à la passerelle dans un terminal (SSH)"
+#: ../../using_the_system/remote_access.md:77
+msgid "Connecting through the gateway via a terminal (SSH)"
+msgstr "Se connecter par la passerelle dans un terminal (SSH)"
 
-#: ../../using_the_system/remote_access.md:45
+#: ../../using_the_system/remote_access.md:79
 msgid ""
-"Log in to the gateway using the alternate port to get onto cicus03, and "
-"then SSH into your workstation with the following command:"
+"Connect directly to a workstation in one command using `-J` "
+"(`ProxyJump`), which uses the gateway (`cicus03`) as a jump host:"
 msgstr ""
-"Connectez-vous à la passerelle avec le port alternatif pour arriver sur "
-"cicus03, puis connectez-vous en SSH à votre poste de travail avec la "
-"commande suivante :"
+"Connectez-vous directement à un poste de travail en une seule commande "
+"avec `-J` (`ProxyJump`), qui utilise la passerelle (`cicus03`) comme hôte"
+" de rebond :"
 
-#: ../../using_the_system/remote_access.md:53
+#: ../../using_the_system/remote_access.md:87
 msgid ""
 "*Replace `<username>`, `cicwsXX`, `GatewayHost`, and `portNumber` with "
-"your own values.*"
+"your own values. Permitted jump targets are workstations "
+"(`cicws01`–`cicws50`, `dnpws01`–`dnpws50`, `cichm01`) and `cicss05` (for "
+"file transfers).*"
 msgstr ""
 "*Remplacez `<username>`, `cicwsXX`, `GatewayHost` et `portNumber` par vos"
-" propres valeurs.*"
+" propres valeurs. Les destinations de rebond autorisées sont les postes "
+"de travail (`cicws01`–`cicws50`, `dnpws01`–`dnpws50`, `cichm01`) et "
+"`cicss05` (pour les transferts de fichiers).*"
 
-#: ../../using_the_system/remote_access.md:55
-msgid "Streamlining with ProxyJump"
-msgstr "Simplifier avec ProxyJump"
-
-#: ../../using_the_system/remote_access.md:57
+#: ../../using_the_system/remote_access.md:91
 msgid ""
-"If your SSH client is recent enough, you can reach your workstation in a "
-"single command using `-J` (ProxyJump), which uses the gateway purely as a"
-" jump host:"
+"Direct shell logins (`ssh -p portNumber <username>@GatewayHost`) are "
+"disabled and print a jump-host notice before disconnecting."
 msgstr ""
-"Si votre client SSH est assez récent, vous pouvez atteindre votre poste "
-"de travail en une seule commande avec `-J` (ProxyJump), qui utilise la "
-"passerelle uniquement comme hôte de rebond :"
+"Les connexions shell directes (`ssh -p portNumber "
+"<username>@GatewayHost`) sont désactivées et affichent un avis d'hôte de "
+"rebond avant de fermer la connexion."
 
-#: ../../using_the_system/remote_access.md:64
+#: ../../using_the_system/remote_access.md:94
 msgid "Pro tip - save it in your SSH config"
 msgstr "Astuce : enregistrez-le dans votre configuration SSH"
 
-#: ../../using_the_system/remote_access.md:67
+#: ../../using_the_system/remote_access.md:97
 msgid ""
-"To avoid retyping the jump host every time, on your personal machine, add"
-" the following to `~/.ssh/config`:"
+"To avoid retyping the jump host every time—and on macOS/Linux to reuse "
+"one two-factor-authenticated gateway connection across terminals, "
+"`rsync`, `scp`, and VS Code Remote for up to 2 hours—add the following to"
+" `~/.ssh/config` on your personal machine:"
 msgstr ""
-"Pour éviter de retaper l'hôte de rebond chaque fois, ajoutez ce qui suit "
-"à `~/.ssh/config` sur votre ordinateur personnel :"
+"Pour éviter de retaper l'hôte de rebond chaque fois — et, sous "
+"macOS/Linux, pour réutiliser une seule connexion passerelle authentifiée "
+"par deux facteurs entre vos terminaux, `rsync`, `scp` et VS Code Remote "
+"pendant jusqu'à 2 heures — ajoutez ce qui suit à `~/.ssh/config` sur "
+"votre ordinateur personnel :"
 
-#: ../../using_the_system/remote_access.md:76
-msgid "Then simply run `ssh cic`."
-msgstr "Exécutez ensuite simplement `ssh cic`."
+#: ../../using_the_system/remote_access.md:116
+msgid ""
+"Then run `ssh cicwsXX` or `sftp cicss05` directly. (`ServerAliveInterval "
+"60` keeps quiet sessions from hitting the 2-hour idle channel timeout. "
+"Built-in Windows OpenSSH does not support `ControlMaster`, so omit the "
+"three `Control*` lines there.)"
+msgstr ""
+"Exécutez ensuite directement `ssh cicwsXX` ou `sftp cicss05`. "
+"(`ServerAliveInterval 60` empêche les sessions silencieuses d'atteindre "
+"le délai d'inactivité de 2 heures. Le client OpenSSH intégré à Windows ne"
+" prend pas en charge `ControlMaster` ; omettez donc les trois lignes "
+"`Control*` sous Windows.)"
 
-#: ../../using_the_system/remote_access.md:79
+#: ../../using_the_system/remote_access.md:121
 msgid "Transferring data remotely"
 msgstr "Transférer des données à distance"
 
-#: ../../using_the_system/remote_access.md:81
+#: ../../using_the_system/remote_access.md:123
 msgid ""
 "Data transfers are easiest with "
 "[`rsync`](https://linux.die.net/man/1/rsync), which supports resuming "
-"interrupted transfers. The following are example commands to be **run on "
-"your personal computer** to send data to and from the DNP:"
+"interrupted transfers. Because direct transfers to the gateway "
+"(`cicus03`) are disabled, jump through the gateway to `cicss05` "
+"(recommended for `/data` transfers) or to a workstation (`cicwsXX`). Run "
+"these commands **on your personal computer**:"
 msgstr ""
 "Les transferts de données sont plus simples avec "
 "[`rsync`](https://linux.die.net/man/1/rsync), qui permet de reprendre les"
-" transferts interrompus. Voici des exemples de commandes à **exécuter sur"
-" votre ordinateur personnel** pour envoyer des données vers le DNP et en "
-"récupérer :"
+" transferts interrompus. Comme les transferts directs vers la passerelle "
+"(`cicus03`) sont désactivés, passez par la passerelle vers `cicss05` "
+"(recommandé pour les transferts dans `/data`) ou vers un poste de travail"
+" (`cicwsXX`). Exécutez ces commandes **sur votre ordinateur personnel** :"
 
-#: ../../using_the_system/remote_access.md:93
+#: ../../using_the_system/remote_access.md:139
 msgid ""
 "Note: Regular globbing (`*`) and other shell tricks work as expected over"
 " `rsync`."
@@ -222,13 +340,31 @@ msgstr ""
 "Remarque : les caractères génériques habituels (`*`) et les autres "
 "astuces du shell fonctionnent normalement avec `rsync`."
 
-#: ../../using_the_system/remote_access.md:95
+#: ../../using_the_system/remote_access.md:141
+msgid "Direct sftp or scp to the gateway prints only \"Connection closed\""
+msgstr ""
+"Les commandes sftp ou scp directes vers la passerelle affichent seulement"
+" « Connection closed »"
+
+#: ../../using_the_system/remote_access.md:144
+msgid ""
+"OpenSSH hides error banners on subsystem sessions, so running `sftp` or "
+"modern `scp` directly against `GatewayHost` (`cicus03`) fails with only "
+"`Connection closed`. Always jump through the gateway (`-J`) to `cicss05` "
+"or a workstation instead."
+msgstr ""
+"OpenSSH masque les bannières d'erreur pour les sessions de sous-système ;"
+" exécuter `sftp` ou un `scp` récent directement vers `GatewayHost` "
+"(`cicus03`) échoue donc avec seulement `Connection closed`. Passez "
+"toujours par la passerelle (`-J`) vers `cicss05` ou un poste de travail."
+
+#: ../../using_the_system/remote_access.md:149
 msgid "External data transfers to the DNP must be initiated from the DNP"
 msgstr ""
 "Les transferts de données externes vers le DNP doivent être lancés à "
 "partir du DNP"
 
-#: ../../using_the_system/remote_access.md:98
+#: ../../using_the_system/remote_access.md:152
 msgid ""
 "Do not log into an external system, such as a [Digital Research Alliance "
 "of Canada (DRAC)](https://www.alliancecan.ca/en) server, and PUSH data to"
@@ -239,7 +375,7 @@ msgstr ""
 "(DRAC)](https://www.alliancecan.ca/en), pour POUSSER des données vers le "
 "DNP avec rsync ou un outil semblable."
 
-#: ../../using_the_system/remote_access.md:100
+#: ../../using_the_system/remote_access.md:154
 msgid ""
 "Any data transfer between an external system and the DNP must be "
 "initiated from a DNP computer. **In practice, this means you should log "
@@ -250,32 +386,36 @@ msgstr ""
 " poste de travail ou à un serveur du DNP et lancez le transfert à partir "
 "de là**."
 
-#: ../../using_the_system/remote_access.md:110
+#: ../../using_the_system/remote_access.md:164
 msgid "Graphical transfer tools (Windows)"
 msgstr "Outils de transfert graphiques (Windows)"
 
-#: ../../using_the_system/remote_access.md:113
+#: ../../using_the_system/remote_access.md:167
 msgid ""
-"Windows users who prefer a graphical interface can use "
-"[WinSCP](https://winscp.net/eng/download.php) or [FileZilla](https"
-"://filezilla-project.org/) (remember to set the custom port "
-"`portNumber`). If you use MobaXterm to reach files on your local Windows "
-"machine, see the [MobaXterm documentation on "
-"paths](https://mobaxterm.mobatek.net/documentation.html#2_2_3)."
+"Direct SFTP connections to `GatewayHost:portNumber` fail because "
+"`cicus03` is a jump host only. Windows users who prefer a graphical "
+"interface can use [WinSCP](https://winscp.net/eng/download.php) "
+"configured to connect to `cicss05` (or a workstation) with `GatewayHost` "
+"and `portNumber` set under **Advanced → Connection → Tunnel**. "
+"Alternatively, run `sftp -J` or `rsync` inside MobaXterm's local terminal"
+" (see the [MobaXterm documentation on "
+"paths](https://mobaxterm.mobatek.net/documentation.html#2_2_3))."
 msgstr ""
-"Les utilisateurs de Windows qui préfèrent une interface graphique peuvent"
-" utiliser [WinSCP](https://winscp.net/eng/download.php) ou "
-"[FileZilla](https://filezilla-project.org/) (n'oubliez pas de configurer "
-"le port personnalisé `portNumber`). Si vous utilisez MobaXterm pour "
-"accéder aux fichiers de votre ordinateur Windows local, consultez la "
-"[documentation de MobaXterm sur les "
-"chemins](https://mobaxterm.mobatek.net/documentation.html#2_2_3)."
+"Les connexions SFTP directes vers `GatewayHost:portNumber` échouent parce"
+" que `cicus03` est uniquement un hôte de rebond. Les utilisateurs de "
+"Windows qui préfèrent une interface graphique peuvent utiliser "
+"[WinSCP](https://winscp.net/eng/download.php) configuré pour se connecter"
+" à `cicss05` (ou à un poste de travail) avec `GatewayHost` et "
+"`portNumber` définis dans **Advanced → Connection → Tunnel**. Vous pouvez"
+" également exécuter `sftp -J` ou `rsync` dans le terminal local de "
+"MobaXterm (consultez la [documentation de MobaXterm sur les "
+"chemins](https://mobaxterm.mobatek.net/documentation.html#2_2_3))."
 
-#: ../../using_the_system/remote_access.md:120
+#: ../../using_the_system/remote_access.md:175
 msgid "Running software remotely"
 msgstr "Exécuter des logiciels à distance"
 
-#: ../../using_the_system/remote_access.md:122
+#: ../../using_the_system/remote_access.md:177
 msgid ""
 "Once you are on your workstation, the terminal and the {ref}`software "
 "modules<using_the_system/access_to_software:access to software>` behave "
@@ -287,37 +427,46 @@ msgstr ""
 "comportent exactement comme si vous étiez devant l'ordinateur. Exécutez "
 "des commandes directement ou soumettez des tâches avec `qbatch`."
 
-#: ../../using_the_system/remote_access.md:127
-msgid "Keep long jobs alive with tmux or screen"
-msgstr "Garder les longues tâches actives avec tmux ou screen"
-
-#: ../../using_the_system/remote_access.md:130
-msgid ""
-"A dropped network connection will kill any foreground command. Run long "
-"jobs inside a terminal multiplexer with the "
-"['tmux'](https://linuxize.com/post/getting-started-with-tmux/) or "
-"['screen'](https://linuxize.com/post/how-to-use-linux-screen/) commands "
-"(both are installed) - so they keep running after you disconnect, and you"
-" can reconnect to them later."
+#: ../../using_the_system/remote_access.md:182
+msgid "Keep long jobs alive with tmux or screen (2-hour idle timeout)"
 msgstr ""
-"Une coupure de la connexion réseau interrompt toute commande au premier "
-"plan. Exécutez les longues tâches dans un multiplexeur de terminal avec "
-"les commandes ['tmux'](https://linuxize.com/post/getting-started-with-"
-"tmux/) ou ['screen'](https://linuxize.com/post/how-to-use-linux-screen/) "
-"(les deux sont installées), afin qu'elles continuent après votre "
-"déconnexion et que vous puissiez vous y reconnecter plus tard."
+"Garder les longues tâches actives avec tmux ou screen (délai d'inactivité"
+" de 2 heures)"
 
-#: ../../using_the_system/remote_access.md:136
+#: ../../using_the_system/remote_access.md:185
+msgid ""
+"Jump connections through the gateway (`cicus03`) with no traffic for **2 "
+"hours** close automatically, including a terminal waiting on a quiet "
+"foreground command. A dropped network connection will also kill any "
+"foreground command. Set `ServerAliveInterval 60` in your SSH config and "
+"run long jobs inside a terminal multiplexer with "
+"[`tmux`](https://linuxize.com/post/getting-started-with-tmux/) or "
+"[`screen`](https://linuxize.com/post/how-to-use-linux-screen/) (both are "
+"installed) so they keep running after you disconnect and you can "
+"reconnect to them later."
+msgstr ""
+"Les connexions de rebond passant par la passerelle (`cicus03`) sans "
+"trafic pendant **2 heures** se ferment automatiquement, y compris un "
+"terminal attendant la fin d'une commande silencieuse au premier plan. Une"
+" coupure de la connexion réseau interrompt également toute commande au "
+"premier plan. Ajoutez `ServerAliveInterval 60` à votre configuration SSH "
+"et exécutez les longues tâches dans un multiplexeur de terminal avec "
+"[`tmux`](https://linuxize.com/post/getting-started-with-tmux/) ou "
+"[`screen`](https://linuxize.com/post/how-to-use-linux-screen/) (les deux "
+"sont installés) afin qu'elles continuent après votre déconnexion et que "
+"vous puissiez vous y reconnecter plus tard."
+
+#: ../../using_the_system/remote_access.md:194
 msgid "For MATLAB without the GUI, start it with:  `matlab -nodesktop`"
 msgstr ""
 "Pour lancer MATLAB sans interface graphique, utilisez : `matlab "
 "-nodesktop`"
 
-#: ../../using_the_system/remote_access.md:138
+#: ../../using_the_system/remote_access.md:196
 msgid "Remote graphics (X11 forwarding)"
 msgstr "Graphiques à distance (transmission X11)"
 
-#: ../../using_the_system/remote_access.md:140
+#: ../../using_the_system/remote_access.md:198
 msgid ""
 "Linux can forward graphical applications back to your machine over SSH, "
 "but a number of moving parts must be coordinated:"
@@ -325,7 +474,7 @@ msgstr ""
 "Linux peut renvoyer les applications graphiques vers votre machine via "
 "SSH, mais un certain nombre d'éléments doivent être coordonnés :"
 
-#: ../../using_the_system/remote_access.md:143
+#: ../../using_the_system/remote_access.md:201
 msgid ""
 "You need a local X server: **MobaXterm** on Windows, **XQuartz** on "
 "macOS; Linux has everything already."
@@ -333,7 +482,7 @@ msgstr ""
 "Vous avez besoin d'un serveur X local : **MobaXterm** sur Windows, "
 "**XQuartz** sur macOS ; Linux a déjà tout ce qu'il faut."
 
-#: ../../using_the_system/remote_access.md:145
+#: ../../using_the_system/remote_access.md:203
 msgid ""
 "Connect **directly to your workstation** through the gateway as a jump "
 "host, adding `-Y` to enable trusted X11 forwarding:"
@@ -342,7 +491,7 @@ msgstr ""
 " comme hôte de rebond, en ajoutant `-Y` pour activer la transmission X11 "
 "de confiance :"
 
-#: ../../using_the_system/remote_access.md:152
+#: ../../using_the_system/remote_access.md:210
 msgid ""
 "If you are on an older SSH version, you may need the [workaround "
 "described here](https://superuser.com/a/1204734/1113768)."
@@ -351,7 +500,7 @@ msgstr ""
 "utiliser la [solution de contournement décrite "
 "ici](https://superuser.com/a/1204734/1113768)."
 
-#: ../../using_the_system/remote_access.md:155
+#: ../../using_the_system/remote_access.md:213
 msgid ""
 "For 3D/OpenGL software (like `Display` from the minc-toolkit), after "
 "opening your terminal run `module load remotemesa`. However, if you "
@@ -363,11 +512,11 @@ msgstr ""
 "Cependant, si vous vous êtes connecté avec X2Go, ne chargez pas le module"
 " et utilisez plutôt `vglrun <command>`."
 
-#: ../../using_the_system/remote_access.md:158
+#: ../../using_the_system/remote_access.md:216
 msgid "Expect it to be slow"
 msgstr "Attendez-vous à ce que ce soit lent"
 
-#: ../../using_the_system/remote_access.md:161
+#: ../../using_the_system/remote_access.md:219
 msgid ""
 "X11 forwarding sends rendering instructions over the network and will be "
 "slow regardless of your connection. For an interactive desktop, use "
@@ -377,11 +526,11 @@ msgstr ""
 "sera lente, quelle que soit votre connexion. Pour un bureau interactif, "
 "utilisez plutôt **X2Go**."
 
-#: ../../using_the_system/remote_access.md:166
+#: ../../using_the_system/remote_access.md:224
 msgid "Remote desktop access with X2Go"
 msgstr "Accès au bureau à distance avec X2Go"
 
-#: ../../using_the_system/remote_access.md:168
+#: ../../using_the_system/remote_access.md:226
 msgid ""
 "[X2Go](https://wiki.x2go.org/doku.php) gives you a full graphical desktop"
 " on your workstation and is far more responsive/faster than raw X11 "
@@ -398,7 +547,7 @@ msgstr ""
 "paramètres mis en évidence ci-dessous (utilisez **votre** nom "
 "d'utilisateur et votre poste de travail) :"
 
-#: ../../using_the_system/remote_access.md:173
+#: ../../using_the_system/remote_access.md:231
 msgid ""
 "![X2Go session preferences, with the gateway entered as the proxy "
 "server](x2go_session_preferences.png \"X2Go session preferences\")"
@@ -406,11 +555,11 @@ msgstr ""
 "![Préférences de session X2Go, avec la passerelle saisie comme serveur "
 "proxy](x2go_session_preferences.png \"Préférences de session X2Go\")"
 
-#: ../../using_the_system/remote_access.md:173
+#: ../../using_the_system/remote_access.md:231
 msgid "X2Go session preferences, with the gateway entered as the proxy server"
 msgstr "Préférences de session X2Go, avec la passerelle saisie comme serveur proxy"
 
-#: ../../using_the_system/remote_access.md:175
+#: ../../using_the_system/remote_access.md:233
 msgid ""
 "**Pick a workstation you normally use and set the Display resolution "
 "(1024×768 or higher) for a usable desktop.**"
@@ -419,11 +568,11 @@ msgstr ""
 "définissez Display resolution (Résolution d'affichage) (1024×768 ou plus)"
 " pour un bureau utilisable.**"
 
-#: ../../using_the_system/remote_access.md:177
+#: ../../using_the_system/remote_access.md:235
 msgid "Sessions survive disconnects"
 msgstr "Les sessions survivent aux déconnexions"
 
-#: ../../using_the_system/remote_access.md:180
+#: ../../using_the_system/remote_access.md:238
 msgid ""
 "If your connection drops or you close the X2Go window, your session and "
 "programs keep running on the workstation — just reconnect to resume where"
@@ -434,23 +583,17 @@ msgstr ""
 "travail — il suffit de vous reconnecter pour reprendre là où vous vous "
 "êtes arrêté."
 
-#: ../../using_the_system/remote_access.md:184
-msgid ""
-"For 3D software in a fresh install, launch it with `vglrun <command>`. "
-"Personal tunnel users (see below) should instead set the **Server** to "
-"`localhost` port `19999` and **skip** \"Use Proxy server\"."
+#: ../../using_the_system/remote_access.md:242
+msgid "For 3D software in a fresh install, launch it with `vglrun <command>`."
 msgstr ""
-"Pour les logiciels 3D dans une installation neuve, lancez-les avec "
-"`vglrun <command>`. Les utilisateurs d'un tunnel personnel (voir ci-"
-"dessous) doivent plutôt régler **Server** (Serveur) sur `localhost`, port"
-" `19999`, et **ne pas cocher** « Use Proxy server » (Utiliser un serveur "
-"proxy)."
+"Pour les logiciels 3D dans une installation récente, lancez-les avec "
+"`vglrun <command>`."
 
-#: ../../using_the_system/remote_access.md:188
+#: ../../using_the_system/remote_access.md:244
 msgid "Opening a terminal inside the X2Go desktop"
 msgstr "Ouvrir un terminal dans le bureau X2Go"
 
-#: ../../using_the_system/remote_access.md:190
+#: ../../using_the_system/remote_access.md:246
 msgid ""
 "Once the LXDE desktop loads, open the application menu in the bottom-left"
 " corner:"
@@ -458,7 +601,7 @@ msgstr ""
 "Une fois le bureau LXDE chargé, ouvrez le menu des applications dans le "
 "coin inférieur gauche :"
 
-#: ../../using_the_system/remote_access.md:192
+#: ../../using_the_system/remote_access.md:248
 msgid ""
 "![Opening the LXDE application menu in X2Go](x2go_open_terminal_menu.png "
 "\"X2Go application menu\")"
@@ -466,17 +609,17 @@ msgstr ""
 "![Ouverture du menu des applications LXDE dans "
 "X2Go](x2go_open_terminal_menu.png \"Menu des applications X2Go\")"
 
-#: ../../using_the_system/remote_access.md:192
+#: ../../using_the_system/remote_access.md:248
 msgid "Opening the LXDE application menu in X2Go"
 msgstr "Ouverture du menu des applications LXDE dans X2Go"
 
-#: ../../using_the_system/remote_access.md:194
+#: ../../using_the_system/remote_access.md:250
 msgid "Then choose **System Tools → LXTerminal** to get a command-line terminal:"
 msgstr ""
 "Choisissez ensuite **System Tools → LXTerminal** (Outils système → "
 "LXTerminal) pour obtenir un terminal en ligne de commande :"
 
-#: ../../using_the_system/remote_access.md:196
+#: ../../using_the_system/remote_access.md:252
 msgid ""
 "![Selecting the terminal under System "
 "Tools](x2go_open_terminal_submenu.png \"X2Go System Tools menu\")"
@@ -484,15 +627,15 @@ msgstr ""
 "![Sélection du terminal sous System Tools](x2go_open_terminal_submenu.png"
 " \"Menu System Tools de X2Go\")"
 
-#: ../../using_the_system/remote_access.md:196
+#: ../../using_the_system/remote_access.md:252
 msgid "Selecting the terminal under System Tools"
 msgstr "Sélection du terminal sous System Tools"
 
-#: ../../using_the_system/remote_access.md:198
+#: ../../using_the_system/remote_access.md:254
 msgid "Working on your own machine"
 msgstr "Travailler sur votre propre machine"
 
-#: ../../using_the_system/remote_access.md:200
+#: ../../using_the_system/remote_access.md:256
 msgid ""
 "If you would rather process data locally, a couple of options approximate"
 " the CIC environment:"
@@ -500,7 +643,7 @@ msgstr ""
 "Si vous préférez traiter les données localement, quelques options se "
 "rapprochent de l'environnement CIC :"
 
-#: ../../using_the_system/remote_access.md:203
+#: ../../using_the_system/remote_access.md:259
 msgid ""
 "**[MINC-VM](https://github.com/CoBrALab/MINC-VM)** is a virtual machine "
 "(a \"computer in a box\") that contains an approximation of the CIC "
@@ -520,7 +663,7 @@ msgstr ""
 " installés dans la machine virtuelle via NeuroDebian (`apt-get install "
 "...`)."
 
-#: ../../using_the_system/remote_access.md:209
+#: ../../using_the_system/remote_access.md:265
 msgid ""
 "**MATLAB** is available to McGill members through the [TAH "
 "portal](https://www.mathworks.com/academia/tah-portal/mcgill-"
@@ -530,11 +673,11 @@ msgstr ""
 "TAH](https://www.mathworks.com/academia/tah-portal/mcgill-"
 "university-30521249.html)."
 
-#: ../../using_the_system/remote_access.md:212
+#: ../../using_the_system/remote_access.md:268
 msgid "Support for personal machines is limited"
 msgstr "L'assistance pour les machines personnelles est limitée"
 
-#: ../../using_the_system/remote_access.md:215
+#: ../../using_the_system/remote_access.md:271
 msgid ""
 "Personal machines vary enormously, so support is limited. **Most "
 "neuroscience software is not available on Windows**. Email "
@@ -547,49 +690,51 @@ msgstr ""
 "[support@douglasneuroinformatics.ca](mailto:support@douglasneuroinformatics.ca)"
 " pour obtenir de l'aide afin de trouver des logiciels."
 
-#: ../../using_the_system/remote_access.md:218
+#: ../../using_the_system/remote_access.md:274
 msgid "Verify your setup"
 msgstr "Vérifiez votre configuration"
 
-#: ../../using_the_system/remote_access.md:220
+#: ../../using_the_system/remote_access.md:276
 msgid "As a quick test that everything is working end to end:"
 msgstr ""
 "Pour un test rapide permettant de vérifier que tout fonctionne de bout en"
 " bout :"
 
-#: ../../using_the_system/remote_access.md:222
+#: ../../using_the_system/remote_access.md:278
 msgid ""
-"Log in to your workstation:  `ssh -p portNumber <username>@GatewayHost` "
-"then `ssh cicwsXX`"
+"Log in to your workstation through the gateway: `ssh -J "
+"<username>@GatewayHost:portNumber <username>@cicwsXX`"
 msgstr ""
-"Connectez-vous à votre poste de travail :  `ssh -p portNumber "
-"<username>@GatewayHost` puis `ssh cicwsXX`"
+"Connectez-vous à votre poste de travail par la passerelle : `ssh -J "
+"<username>@GatewayHost:portNumber <username>@cicwsXX`"
 
-#: ../../using_the_system/remote_access.md:224
-msgid "Create and edit a text file:  `nano /scratch/$USER/test.txt`"
-msgstr "Créez et modifiez un fichier texte :  `nano /scratch/$USER/test.txt`"
+#: ../../using_the_system/remote_access.md:280
+msgid "Create and edit a text file: `nano /scratch/$USER/test.txt`"
+msgstr "Créez et modifiez un fichier texte : `nano /scratch/$USER/test.txt`"
 
-#: ../../using_the_system/remote_access.md:226
+#: ../../using_the_system/remote_access.md:282
 msgid ""
-"Copy the file to your home machine (rsync, WinSCP, or FileZilla) and edit"
-" it   with a local editor."
+"Copy the file to your personal computer (using `rsync -e 'ssh -J ...'`, "
+"`sftp -J`, or WinSCP tunneled through the gateway) and edit it with a "
+"local editor."
 msgstr ""
-"Copiez le fichier vers votre machine locale (rsync, WinSCP ou FileZilla) "
-"et modifiez-le   avec un éditeur local."
+"Copiez le fichier vers votre ordinateur personnel (à l'aide de `rsync -e "
+"'ssh -J ...'`, `sftp -J` ou WinSCP configuré avec un tunnel via la "
+"passerelle) et modifiez-le avec un éditeur local."
 
-#: ../../using_the_system/remote_access.md:228
+#: ../../using_the_system/remote_access.md:284
 msgid ""
-"Copy the file back to the DNP and confirm your changes with  `cat "
+"Copy the file back to the DNP and confirm your changes with `cat "
 "/scratch/$USER/test.txt`."
 msgstr ""
 "Copiez le fichier de nouveau sur le DNP et confirmez vos modifications "
-"avec  `cat /scratch/$USER/test.txt`."
+"avec `cat /scratch/$USER/test.txt`."
 
-#: ../../using_the_system/remote_access.md:231
+#: ../../using_the_system/remote_access.md:287
 msgid "Using the Alliance / Compute Canada"
 msgstr "Utilisation de l'Alliance / Compute Canada"
 
-#: ../../using_the_system/remote_access.md:233
+#: ../../using_the_system/remote_access.md:289
 msgid ""
 "If your lab has a DRAC / Compute Canada account, remote work can also be "
 "done there using the Alliance modules; access and data copying use the "
@@ -600,7 +745,7 @@ msgstr ""
 "l'Alliance ; l'accès et la copie de données utilisent les mêmes outils "
 "`ssh`/`rsync` décrits ci-dessus."
 
-#: ../../using_the_system/remote_access.md:236
+#: ../../using_the_system/remote_access.md:292
 msgid ""
 "CIC-like tools are hosted on Trillium via the `mchakrav` group. For "
 "access and assistance in getting software set up there, contact "
@@ -610,68 +755,4 @@ msgstr ""
 "l'intermédiaire du groupe `mchakrav`. Pour obtenir un accès ou de l'aide "
 "pour y configurer des logiciels, écrivez à "
 "[support@douglasneuroinformatics.ca](mailto:support@douglasneuroinformatics.ca)"
-
-#: ../../using_the_system/remote_access.md:240
-msgid "Advanced: your own personal DNP tunnel"
-msgstr "Avancé : votre propre tunnel personnel DNP"
-
-#: ../../using_the_system/remote_access.md:242
-msgid "For experienced Linux users"
-msgstr "Pour les utilisateurs Linux expérimentés"
-
-#: ../../using_the_system/remote_access.md:245
-msgid ""
-"External users share a single tunnel into the CIC. The CIC has plenty of "
-"*outgoing* bandwidth, so if you run **Linux at home** you can set up a "
-"dedicated outgoing tunnel just for yourself. This is a fairly technical "
-"solution — attempt it only if you are comfortable with Linux networking."
-msgstr ""
-"Les utilisateurs externes partagent un seul tunnel vers le CIC. Le CIC "
-"dispose de beaucoup de bande passante *sortante*; si vous utilisez "
-"**Linux à domicile**, vous pouvez donc mettre en place un tunnel sortant "
-"dédié rien que pour vous. C'est une solution assez technique — ne "
-"l'essayez que si vous êtes à l'aise avec la configuration réseau sous "
-"Linux."
-
-#: ../../using_the_system/remote_access.md:251
-msgid ""
-"**1. Prepare your home machine** to accept SSH and make it reachable from"
-" the internet:"
-msgstr ""
-"**1. Préparez votre machine à domicile** pour accepter SSH et la rendre "
-"accessible depuis Internet :"
-
-#: ../../using_the_system/remote_access.md:260
-msgid ""
-"Configure your router to forward port `22` to that local IP, and find "
-"your external (internet) IP address (e.g. ask a search engine \"what is "
-"my ip address\")."
-msgstr ""
-"Configurez votre routeur pour rediriger le port `22` vers cette adresse "
-"IP locale, puis trouvez votre adresse IP externe (Internet) (p. ex. "
-"demandez à un moteur de recherche « quelle est mon adresse IP »)."
-
-#: ../../using_the_system/remote_access.md:263
-msgid ""
-"**2. From your CIC workstation, open a reverse tunnel** back to your home"
-" machine. Run it inside `tmux`/`screen` so it survives disconnects:"
-msgstr ""
-"**2. Depuis votre poste de travail CIC, ouvrez un tunnel inverse** vers "
-"votre machine à domicile. Exécutez-le dans `tmux`/`screen` afin qu'il "
-"survive aux déconnexions :"
-
-#: ../../using_the_system/remote_access.md:272
-msgid "**3. Use the tunnel from your home machine** via local port `19999`:"
-msgstr ""
-"**3. Utilisez le tunnel depuis votre machine à domicile** via le port "
-"local `19999` :"
-
-#: ../../using_the_system/remote_access.md:281
-msgid ""
-"Personal tunnel users can also point the X2Go client at `localhost` port "
-"`19999` (with the proxy server disabled) for a remote desktop."
-msgstr ""
-"Les utilisateurs de tunnels personnels peuvent également diriger le "
-"client X2Go vers `localhost` sur le port `19999` (avec le serveur proxy "
-"désactivé) pour un bureau à distance."
 
