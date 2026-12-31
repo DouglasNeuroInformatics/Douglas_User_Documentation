@@ -1,7 +1,7 @@
 -i https://pypi.org/simple
 alabaster==0.7.16; python_version >= '3.9'
 babel==2.16.0; python_version >= '3.8'
-certifi==2024.8.30; python_version >= '3.6'
+certifi==2026.10.18; python_version >= '3.6'
 charset-normalizer==3.3.2; python_full_version >= '3.7.0'
 docutils==0.20.1; python_version >= '3.7'
 idna==3.10; python_version >= '3.6'
